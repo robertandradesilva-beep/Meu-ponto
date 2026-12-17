@@ -1,0 +1,11 @@
+{
+  "name": "Meu Ponto",
+  "short_name": "Meu Ponto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#173b57",
+  "description": "Cálculo de horário de saída e histórico de ponto.",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

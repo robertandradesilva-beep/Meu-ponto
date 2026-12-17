@@ -1,0 +1,33 @@
+MEU PONTO — PUBLICAÇÃO PELO GITHUB PAGES
+
+1) Extraia este ZIP no celular.
+2) No repositório GitHub meu-ponto, toque em Add file > Upload files.
+3) Envie os arquivos que estão DENTRO desta pasta diretamente para a raiz do repositório:
+   index.html
+   manifest.webmanifest
+   sw.js
+   icon.svg
+   LEIA-ME.txt
+4) Confirme em Commit changes.
+5) No GitHub, abra Settings > Pages.
+6) Em Build and deployment, selecione Deploy from a branch.
+7) Branch: main; pasta: /(root). Toque em Save.
+8) Aguarde a publicação e abra https://SEU-USUARIO.github.io/meu-ponto/ no Chrome Android.
+9) No menu ⋮ do Chrome, escolha Instalar app ou Adicionar à tela inicial.
+
+FUNCIONALIDADES INCLUÍDAS
+- Jornada fixa de 9h24.
+- Horário de entrada editável; faixa prevista 07:00–09:00.
+- Cálculo automático da saída.
+- Leitura OCR de foto de comprovante/relógio de ponto.
+- A foto não é armazenada; somente os dados reconhecidos após conferência e salvamento.
+- Histórico local e exportação CSV.
+- Lembrete padrão de 10 minutos, editável para 5, 15, 20 ou 30 minutos.
+- Geração de evento .ics para adicionar ao calendário do aparelho.
+
+LIMITAÇÕES IMPORTANTES
+- A primeira leitura OCR carrega a biblioteca Tesseract.js pela internet; a leitura de imagem não é garantida offline. A qualidade da foto e o layout do comprovante influenciam o reconhecimento.
+- O OCR apenas sugere data e hora. Confira os campos antes de salvar.
+- O app gera um arquivo de calendário com alarme. O funcionamento do aviso depende do aplicativo de calendário e das permissões/configurações do Android. Não é um alarme nativo garantido pelo PWA.
+- O histórico fica no armazenamento local do navegador/aplicativo neste aparelho. Não sincroniza com outros dispositivos. Limpar dados do Chrome pode apagar o histórico.
+- O repositório GitHub Pages público deixa o código-fonte público; os registros de ponto permanecem localmente no aparelho.

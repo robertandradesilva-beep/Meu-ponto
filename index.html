@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b57">
+<meta name="description" content="Meu Ponto: cálculo de horário de saída e histórico de registros.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Meu Ponto</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17212b;background:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:720px;margin-inline:auto}
+header{background:#173b57;color:white;padding:22px 18px;border-radius:0 0 18px 18px;margin:0 -14px 18px}
+h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d9e7f0;font-size:14px}
+.card{background:white;border:1px solid #e1e8ed;border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 2px 8px #142b3b0a}
+h2{font-size:18px;margin:0 0 13px}.muted{color:#60717e;font-size:13px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select,button{font:inherit}input[type=time],input[type=date],select{width:100%;padding:12px;border:1px solid #cbd6de;border-radius:10px;background:white;font-size:17px}
+button{border:0;border-radius:11px;padding:12px 15px;background:#176b9b;color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#e8f0f5;color:#173b57}button.danger{background:#fff0ef;color:#a12d27}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}
+.result{background:#eaf4f8;border-radius:12px;padding:14px;margin-top:14px}.result strong{font-size:29px;color:#14577b;display:block}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item{padding:12px 0;border-top:1px solid #edf0f2}.item:first-child{border-top:0}
+.item small{display:block;color:#647480;margin-top:3px}
+.badge{font-size:12px;background:#fff4dc;color:#79520b;border-radius:20px;padding:4px 8px}
+.hidden{display:none!important}
+#status{font-size:13px;color:#526675;margin-top:8px;white-space:pre-wrap}
+footer{font-size:12px;color:#697985;text-align:center;padding:18px 8px}
+</style>
+</head>
+<body>
+<header><h1>Meu Ponto</h1><p>Seu horário de saída, calculado automaticamente.</p></header>
+
+<section class="card">
+<h2>Registrar entrada</h2>
+<label for="entryDate">Data da entrada</label><input id="entryDate" type="date">
+<label for="entryTime">Horário de entrada</label><input id="entryTime" type="time" value="08:00">
+<div class="muted">Jornada fixa: 9h24. Faixa de entrada prevista: 07:00 a 09:00.</div>
+<div class="result"><div class="muted">Horário previsto de saída</div><strong id="exitTime">17:24</strong><div id="alarmText" class="muted">Lembrete: 17:14 (10 min antes)</div></div>
+<div class="actions"><button id="saveBtn">Salvar registro</button><button class="secondary" id="photoBtn">Ler comprovante por foto</button></div>
+<input id="photoInput" class="hidden" type="file" accept="image/*" capture="environment">
+<div id="status" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>Configurações do lembrete</h2>
+<label for="alarmMinutes">Avisar antes da saída</label>
+<select id="alarmMinutes">
+<option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option>
+</select>
+<p class="muted">A preferência fica salva neste aparelho. Para receber um aviso, adicione o evento ao calendário do celular; o alerta depende do aplicativo de calendário e das configurações do aparelho.</p>
+</section>
+
+<section class="card">
+<div class="row"><h2>Histórico</h2><button class="secondary" id="exportBtn">Exportar CSV</button></div>
+<div id="history"><p class="muted">Nenhum registro salvo.</p></div>
+</section>
+
+<footer>Os registros ficam armazenados localmente neste aparelho. Limpar os dados do navegador pode apagá-los.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DURATION=9*60+24, KEY='meuPontoRecordsV1', ALARM='meuPontoAlarmV1';
+let records=JSON.parse(localStorage.getItem(KEY)||'[]');
+let alarmMinutes=Number(localStorage.getItem(ALARM)||10);
+$('alarmMinutes').value=String(alarmMinutes);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+$('entryDate').value=today();
+function plus(time,mins){let [h,m]=time.split(':').map(Number);let total=(h*60+m+mins)%1440;return `${String(Math.floor(total/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`}
+function validTime(t){return /^([01]\\d|2[0-3]):[0-5]\\d$/.test(t)}
+function calc(){let t=$('entryTime').value;if(!validTime(t))return;let out=plus(t,DURATION);$('exitTime').textContent=out;$('alarmText').textContent=`Lembrete: ${plus(out,-alarmMinutes)} (${alarmMinutes} min antes)`}
+$('entryTime').addEventListener('input',calc);
+$('alarmMinutes').addEventListener('change',()=>{alarmMinutes=Number($('alarmMinutes').value);localStorage.setItem(ALARM,alarmMinutes);calc()});
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function render(){if(!records.length){$('history').innerHTML='<p class="muted">Nenhum registro salvo.</p>';return}
+$('history').innerHTML=records.slice().reverse().map(r=>`<div class="item"><div class="row"><b>${r.date.split('-').reverse().join('/')} · ${r.entry}</b><span class="badge">Saída ${r.exit}</span></div><small>${r.source==='foto'?'Reconhecido por foto':'Registro manual'} · Lembrete ${r.alarm} min antes</small><div class="actions"><button class="secondary" data-ics="${r.id}">Adicionar lembrete ao calendário</button><button class="danger" data-del="${r.id}">Excluir</button></div></div>`).join('');
+}
+function makeRecord(date,time,source){if(!date||!validTime(time)){alert('Confira a data e o horário.');return}
+if(time<'07:00'||time>'09:00'){if(!confirm('O horário está fora da faixa prevista (07:00–09:00). Deseja salvar mesmo assim?'))return}
+if(records.some(r=>r.date===date&&r.entry===time)){alert('Este registro já existe no histórico.');return}
+let exit=plus(time,DURATION);records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date,entry:time,exit,alarm:alarmMinutes,source});persist();$('status').textContent='Registro salvo.'}
+$('saveBtn').addEventListener('click',()=>makeRecord($('entryDate').value,$('entryTime').value,'manual'));
+$('history').addEventListener('click',e=>{let id=e.target.dataset.del;if(id){records=records.filter(r=>r.id!==id);persist();return}let cal=e.target.dataset.ics;if(cal){let r=records.find(x=>x.id===cal);if(r)calendar(r)}});
+function calendar(r){let start=new Date(`${r.date}T${r.exit}:00`);let alarm=new Date(start.getTime()-r.alarm*60000);const fmt=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
+let ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Meu Ponto//PT-BR','BEGIN:VEVENT','UID:'+r.id+'@meu-ponto','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(start),'DTEND:'+fmt(new Date(start.getTime()+5*60000)),'SUMMARY:Horário de saída - Meu Ponto','DESCRIPTION:Saída calculada pelo Meu Ponto','BEGIN:VALARM','TRIGGER:-PT'+r.alarm+'M','ACTION:DISPLAY','DESCRIPTION:Lembrete de saída','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download=`lembrete-meu-ponto-${r.date}.ics`;a.click();URL.revokeObjectURL(a.href)}
+$('exportBtn').addEventListener('click',()=>{if(!records.length){alert('Não há registros para exportar.');return}let rows=[['Data','Entrada','Saída','Antecedência do lembrete','Origem'],...records.map(r=>[r.date,r.entry,r.exit,r.alarm,r.source])];let csv='\\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\\r\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='meu-ponto-historico.csv';a.click();URL.revokeObjectURL(a.href)});
+$('photoBtn').addEventListener('click',()=>$('photoInput').click());
+$('photoInput').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;$('status').textContent='Lendo a imagem. Mantenha o aplicativo aberto...';try{
+if(!window.Tesseract)throw new Error('O mecanismo de leitura não carregou. Verifique a conexão com a internet e tente novamente.');
+let result=await Tesseract.recognize(file,'por+eng',{logger:m=>{if(m.status==='recognizing text')$('status').textContent=`Reconhecendo texto: ${Math.round((m.progress||0)*100)}%`}});
+let txt=result.data.text;let dateMatch=txt.match(/(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{2,4})/);let timeMatch=txt.match(/(?:^|\\D)([01]?\\d|2[0-3])[:h.]([0-5]\\d)(?:\\D|$)/m);
+if(dateMatch){let y=dateMatch[3].length===2?'20'+dateMatch[3]:dateMatch[3];$('entryDate').value=`${y}-${dateMatch[2].padStart(2,'0')}-${dateMatch[1].padStart(2,'0')}`}
+if(timeMatch)$('entryTime').value=`${timeMatch[1].padStart(2,'0')}:${timeMatch[2]}`;
+calc();if(dateMatch&&timeMatch){$('status').textContent=`Leitura sugerida: ${$('entryDate').value.split('-').reverse().join('/')} às ${$('entryTime').value}. Confira os campos e toque em “Salvar registro”. A foto não será armazenada.`}else{$('status').textContent='Não foi possível identificar com segurança data e horário. Confira a imagem e preencha os campos manualmente.'}
+}catch(err){$('status').textContent='Não foi possível ler a imagem: '+err.message}finally{$('photoInput').value=''}});
+calc();render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
