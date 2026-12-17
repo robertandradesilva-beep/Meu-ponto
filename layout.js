@@ -1,0 +1,1 @@
+document.getElementById('save-position').addEventListener('click',()=>document.getElementById('save').click());function updateAlarmLabel(){document.getElementById('alarm-label').textContent=document.getElementById('alarm').value}document.getElementById('alarm').addEventListener('change',updateAlarmLabel);updateAlarmLabel();

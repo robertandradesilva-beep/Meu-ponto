@@ -1,33 +1,13 @@
-MEU PONTO — PUBLICAÇÃO PELO GITHUB PAGES
+MEU PONTO 2.0.1 - PUBLICAÇÃO NO REPOSITÓRIO EXISTENTE
 
-1) Extraia este ZIP no celular.
-2) No repositório GitHub meu-ponto, toque em Add file > Upload files.
-3) Envie os arquivos que estão DENTRO desta pasta diretamente para a raiz do repositório:
-   index.html
-   manifest.webmanifest
-   sw.js
-   icon.svg
-   LEIA-ME.txt
-4) Confirme em Commit changes.
-5) No GitHub, abra Settings > Pages.
-6) Em Build and deployment, selecione Deploy from a branch.
-7) Branch: main; pasta: /(root). Toque em Save.
-8) Aguarde a publicação e abra https://SEU-USUARIO.github.io/meu-ponto/ no Chrome Android.
-9) No menu ⋮ do Chrome, escolha Instalar app ou Adicionar à tela inicial.
-
-FUNCIONALIDADES INCLUÍDAS
-- Jornada fixa de 9h24.
-- Horário de entrada editável; faixa prevista 07:00–09:00.
-- Cálculo automático da saída.
-- Leitura OCR de foto de comprovante/relógio de ponto.
-- A foto não é armazenada; somente os dados reconhecidos após conferência e salvamento.
-- Histórico local e exportação CSV.
-- Lembrete padrão de 10 minutos, editável para 5, 15, 20 ou 30 minutos.
-- Geração de evento .ics para adicionar ao calendário do aparelho.
-
-LIMITAÇÕES IMPORTANTES
-- A primeira leitura OCR carrega a biblioteca Tesseract.js pela internet; a leitura de imagem não é garantida offline. A qualidade da foto e o layout do comprovante influenciam o reconhecimento.
-- O OCR apenas sugere data e hora. Confira os campos antes de salvar.
-- O app gera um arquivo de calendário com alarme. O funcionamento do aviso depende do aplicativo de calendário e das permissões/configurações do Android. Não é um alarme nativo garantido pelo PWA.
-- O histórico fica no armazenamento local do navegador/aplicativo neste aparelho. Não sincroniza com outros dispositivos. Limpar dados do Chrome pode apagar o histórico.
-- O repositório GitHub Pages público deixa o código-fonte público; os registros de ponto permanecem localmente no aparelho.
+1. Faça backup dos arquivos atuais do repositório Meu-ponto e exporte o CSV do aplicativo antes da atualização.
+2. No GitHub, abra o repositório Meu-ponto e a branch principal (a branch efetivamente usada no GitHub Pages).
+3. Na raiz (/), envie os arquivos deste ZIP, substituindo os arquivos de mesmo nome. NÃO envie a pasta que contém os arquivos: envie seu conteúdo. Faça commit.
+4. Mantenha GitHub Pages apontado para a mesma branch e / (root). O endereço permanece https://robertandradesilva-beep.github.io/Meu-ponto/
+5. No Android, abra o endereço no Chrome com internet, recarregue a página, feche e reabra o PWA instalado. Confirme o título Meu Ponto 2.0.1 e teste uma entrada. Pode ser necessário aguardar o Pages publicar e recarregar novamente. NÃO desinstale nem limpe dados do site.
+6. O OCR usa Tesseract.js via CDN com idiomas português e inglês, exigindo internet ao menos para baixar scripts e modelos. Fotos são processadas no navegador e não são salvas pelo aplicativo. A leitura diferencia horários identificados como Entrada e Saída; quando houver ambiguidade, não salva automaticamente e pede nova foto ou correção manual.
+7. ATENÇÃO: recebemos o index.html e sw.js antigos, além do logotipo original. O histórico antigo usa id, date, entry, exit, alarm e source. Esses campos são mantidos nos novos registros, inclusive exclusão individual e ICS por registro. Faça backup antes de usar.
+8. O lembrete ICS depende do aplicativo de calendário e das permissões. Não existe alarme em segundo plano implementado.
+9. O reconhecimento automático só ocorre com data única, horário de entrada não ambíguo e confiança OCR >=70. Caso contrário, permite correção manual. Horários fora de 07:00–09:00 exigem confirmação.
+10. Correção 2.0.1: interpretação OCR aprimorada para português/inglês, horários com separador “:” ou “.” e distinção entre Entrada e Saída. O botão duplicado sem ação foi removido e o texto da antecedência do lembrete acompanha a seleção.
+11. Testes automatizados de cálculo e interpretação OCR estão incluídos em tests.js para execução opcional no console do navegador; testes de câmera/OCR real e migração com dados antigos precisam ser feitos no aparelho.
