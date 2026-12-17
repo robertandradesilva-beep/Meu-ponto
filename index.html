@@ -69,21 +69,114 @@ let alarmMinutes=Number(localStorage.getItem(ALARM)||10);
 $('alarmMinutes').value=String(alarmMinutes);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 $('entryDate').value=today();
-function plus(time,mins){let [h,m]=time.split(':').map(Number);let total=(h*60+m+mins)%1440;return `${String(Math.floor(total/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`}
-function validTime(t)function validTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(t);}
-function calc(){let t=$('entryTime').value;if(!validTime(t))return;let out=plus(t,DURATION);$('exitTime').textContent=out;$('alarmText').textContent=`Lembrete: ${plus(out,-alarmMinutes)} (${alarmMinutes} min antes)`}
-$('entryTime').addEventListener('input',calc);
-$('alarmMinutes').addEventListener('change',()=>{alarmMinutes=Number($('alarmMinutes').value);localStorage.setItem(ALARM,alarmMinutes);calc()});
-function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
-function render(){if(!records.length){$('history').innerHTML='<p class="muted">Nenhum registro salvo.</p>';return}
-$('history').innerHTML=records.slice().reverse().map(r=>`<div class="item"><div class="row"><b>${r.date.split('-').reverse().join('/')} · ${r.entry}</b><span class="badge">Saída ${r.exit}</span></div><small>${r.source==='foto'?'Reconhecido por foto':'Registro manual'} · Lembrete ${r.alarm} min antes</small><div class="actions"><button class="secondary" data-ics="${r.id}">Adicionar lembrete ao calendário</button><button class="danger" data-del="${r.id}">Excluir</button></div></div>`).join('');
+function plus(time, mins) {
+  const [h, m] = time.split(':').map(Number);
+  const total = (h * 60 + m + mins) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
-function makeRecord(date,time,source){if(!date||!validTime(time)){alert('Confira a data e o horário.');return}
-if(time<'07:00'||time>'09:00'){if(!confirm('O horário está fora da faixa prevista (07:00–09:00). Deseja salvar mesmo assim?'))return}
-if(records.some(r=>r.date===date&&r.entry===time)){alert('Este registro já existe no histórico.');return}
-let exit=plus(time,DURATION);records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date,entry:time,exit,alarm:alarmMinutes,source});persist();$('status').textContent='Registro salvo.'}
-$('saveBtn').addEventListener('click',()=>makeRecord($('entryDate').value,$('entryTime').value,'manual'));
-$('history').addEventListener('click',e=>{let id=e.target.dataset.del;if(id){records=records.filter(r=>r.id!==id);persist();return}let cal=e.target.dataset.ics;if(cal){let r=records.find(x=>x.id===cal);if(r)calendar(r)}});
+
+function validTime(t) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+}
+
+function calc() {
+  const time = $('entryTime').value;
+
+  if (!validTime(time)) return;
+
+  const exit = plus(time, DURATION);
+
+  $('exitTime').textContent = exit;
+  $('alarmText').textContent =
+    `Lembrete: ${plus(exit, -alarmMinutes)} (${alarmMinutes} min antes)`;
+}
+
+$('entryTime').addEventListener('input', calc);
+$('entryTime').addEventListener('change', calc);
+
+$('alarmMinutes').addEventListener('change', () => {
+  alarmMinutes = Number($('alarmMinutes').value);
+  localStorage.setItem(ALARM, alarmMinutes);
+  calc();
+});
+
+function persist() {
+  localStorage.setItem(KEY, JSON.stringify(records));
+  render();
+}
+
+function render() {
+  if (!records.length) {
+    $('history').innerHTML =
+      '<p class="muted">Nenhum registro salvo.</p>';
+    return;
+  }
+
+  $('history').innerHTML = records.slice().reverse().map(r => `
+    <div class="item">
+      <div class="row">
+        <b>${r.date.split('-').reverse().join('/')} · ${r.entry}</b>
+        <span class="badge">Saída ${r.exit}</span>
+      </div>
+      <small>${r.source === 'foto' ? 'Reconhecido por foto' : 'Registro manual'} · Lembrete ${r.alarm} min antes</small>
+      <div class="actions">
+        <button class="secondary" data-ics="${r.id}">Adicionar lembrete ao calendário</button>
+        <button class="danger" data-del="${r.id}">Excluir</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function makeRecord(date, time, source) {
+  if (!date || !validTime(time)) {
+    alert('Confira a data e o horário.');
+    return;
+  }
+
+  if (time < '07:00' || time > '09:00') {
+    if (!confirm('O horário está fora da faixa prevista (07:00–09:00). Deseja salvar mesmo assim?')) return;
+  }
+
+  if (records.some(r => r.date === date && r.entry === time)) {
+    alert('Este registro já existe no histórico.');
+    return;
+  }
+
+  const exit = plus(time, DURATION);
+
+  records.push({
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    date,
+    entry: time,
+    exit,
+    alarm: alarmMinutes,
+    source
+  });
+
+  persist();
+  $('status').textContent = 'Registro salvo.';
+}
+
+$('saveBtn').addEventListener('click', () => {
+  makeRecord($('entryDate').value, $('entryTime').value, 'manual');
+});
+
+$('history').addEventListener('click', e => {
+  const id = e.target.dataset.del;
+
+  if (id) {
+    records = records.filter(r => r.id !== id);
+    persist();
+    return;
+  }
+
+  const cal = e.target.dataset.ics;
+
+  if (cal) {
+    const r = records.find(x => x.id === cal);
+    if (r) calendar(r);
+  }
+});
 function calendar(r){let start=new Date(`${r.date}T${r.exit}:00`);let alarm=new Date(start.getTime()-r.alarm*60000);const fmt=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
 let ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Meu Ponto//PT-BR','BEGIN:VEVENT','UID:'+r.id+'@meu-ponto','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(start),'DTEND:'+fmt(new Date(start.getTime()+5*60000)),'SUMMARY:Horário de saída - Meu Ponto','DESCRIPTION:Saída calculada pelo Meu Ponto','BEGIN:VALARM','TRIGGER:-PT'+r.alarm+'M','ACTION:DISPLAY','DESCRIPTION:Lembrete de saída','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download=`lembrete-meu-ponto-${r.date}.ics`;a.click();URL.revokeObjectURL(a.href)}
