@@ -10,8 +10,10 @@ MEU PONTO 2.1 - INSTALACAO
 8. Para lembrete, clique Adicionar ao calendario e abra o arquivo ICS no aplicativo de calendario. O disparo do alerta depende do calendario e permissoes.
 9. CSV: clique Exportar CSV. O historico e individual por navegador/dispositivo.
 
-ATENCAO: o logotipo R2 LDA original nao foi disponibilizado. O cabecalho tem apenas texto provisório, nao uma recriacao da marca. Substituir pelo arquivo original antes da entrega visual definitiva. O icone PWA e generico, nao representa a marca R2 LDA.
+IDENTIDADE: o logotipo foi removido do cabecalho a pedido do usuario. O icone PWA permanece generico.
 
 COMPATIBILIDADE: a chave meuPontoRecordsV1 permanece intacta; migracao conservadora para meuPontoRecordsV2 apenas para registros legados com data ISO e entrada reconheciveis. Registros legados em outros formatos nao sao descartados, mas podem nao aparecer. Backup antes da atualizacao recomendado.
 
 LIMITES: nenhum teste em Chrome Android real foi realizado; a instalacao, OCR fotografico e atualizacao real de Service Worker exigem validacao no dispositivo. Sem notificacao nativa garantida.
+
+REVISAO FINAL DO LAYOUT: saida em maior destaque, botao de registro manual explicitamente identificado, fotografia como acao secundaria, sem logotipo no cabecalho. Cache meu-ponto-v8.
