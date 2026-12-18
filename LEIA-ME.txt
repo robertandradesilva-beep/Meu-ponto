@@ -1,4 +1,4 @@
-Meu Ponto 2.1 - correções
+Meu Ponto Flexível 2.1 - correções
 
 Correção 1: exclusões persistem em meuPontoRecordsV2 e em meuPontoDeletedV2, evitando que a migração de meuPontoRecordsV1 restaure registros apagados. A chave antiga é preservada.
 Correção 2: Ajustar horário permite informar entrada antes do registro ou corrigir o registro do dia, substituindo-o sem duplicação.
@@ -8,3 +8,8 @@ PUBLICAÇÃO: faça backup do repositório e do histórico CSV; extraia o ZIP e 
 TESTES: sintaxe JS, consistência dos arquivos e ZIP verificados automaticamente. Testes reais de navegador, instalação, OCR com fotos e persistência em Android precisam de homologação. OCR usa Tesseract.js por CDN e requer rede na primeira utilização. Lembretes ICS dependem do calendário. Sem logo no cabeçalho, conforme solicitado.
 
 ATUALIZACAO: o botao Inserir entrada manualmente permite digitar HH:MM antes de salvar; o horario de saida e exibido para conferencia e Confirmar entrada manual grava o registro. Corrigir registro de hoje continua disponivel depois de salvar. Cache v10.
+
+GOOGLE AGENDA - V11
+Novo botão Adicionar ao Google Agenda: abre a criação de evento com início na hora do lembrete e duração de 1 minuto. O usuário deve conferir o horário, configurar a notificação para o início do evento e clicar em Salvar. O aplicativo NÃO tem acesso à conta Google, NÃO salva eventos automaticamente e NÃO sincroniza alterações/exclusões posteriores. O botão ICS permanece disponível. A integração requer conexão e conta Google. Cache v11.
+
+NOME: Meu Ponto Flexível. URL do GitHub Pages permanece inalterada. Cache v12.
