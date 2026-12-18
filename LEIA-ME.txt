@@ -1,17 +1,9 @@
-Meu Ponto Flexível 2.1 - correções
+MEU PONTO FLEXÍVEL V14 - GOOGLE ANALYTICS
 
-Correção 1: exclusões persistem em meuPontoRecordsV2 e em meuPontoDeletedV2, evitando que a migração de meuPontoRecordsV1 restaure registros apagados. A chave antiga é preservada.
-Correção 2: Ajustar horário permite informar entrada antes do registro ou corrigir o registro do dia, substituindo-o sem duplicação.
+ID de medição: G-6D0GW0EZV2. A coleta de métricas é ativada somente se o usuário tocar em Permitir. Não são enviados horários, observações ou histórico. Usuários que recusam não serão contados. O Analytics não mede instalações exatas do PWA.
 
-PUBLICAÇÃO: faça backup do repositório e do histórico CSV; extraia o ZIP e envie os arquivos da pasta meu-ponto para a raiz da branch main em GitHub > Add file > Upload files. Confirme Settings > Pages > main / (root). Abra o endereço existente no Chrome Android, atualize e reabra o PWA instalado. Não limpe dados do navegador.
+PUBLICAÇÃO: Faça backup do repositório e exporte seu histórico em CSV. No GitHub, abra robertandradesilva-beep/Meu-ponto, branch main. Envie o conteúdo da pasta meu-ponto para a RAIZ, usando Add file > Upload files, e confirme Commit changes. Em Settings > Pages confirme main / (root). Atualize a página no Chrome e reabra o PWA. Não limpe os dados do navegador.
 
-TESTES: sintaxe JS, consistência dos arquivos e ZIP verificados automaticamente. Testes reais de navegador, instalação, OCR com fotos e persistência em Android precisam de homologação. OCR usa Tesseract.js por CDN e requer rede na primeira utilização. Lembretes ICS dependem do calendário. Sem logo no cabeçalho, conforme solicitado.
+PRIVACIDADE: os registros continuam locais. Consentimento salvo em meuPontoAnalyticsConsentV1. Para revogar consentimento já dado, esta versão ainda requer uma interface de preferências futura.
 
-ATUALIZACAO: o botao Inserir entrada manualmente permite digitar HH:MM antes de salvar; o horario de saida e exibido para conferencia e Confirmar entrada manual grava o registro. Corrigir registro de hoje continua disponivel depois de salvar. Cache v10.
-
-GOOGLE AGENDA - V11
-Novo botão Adicionar ao Google Agenda: abre a criação de evento com início na hora do lembrete e duração de 1 minuto. O usuário deve conferir o horário, configurar a notificação para o início do evento e clicar em Salvar. O aplicativo NÃO tem acesso à conta Google, NÃO salva eventos automaticamente e NÃO sincroniza alterações/exclusões posteriores. O botão ICS permanece disponível. A integração requer conexão e conta Google. Cache v11.
-
-NOME: Meu Ponto Flexível. URL do GitHub Pages permanece inalterada. Cache v12.
-
-V13: botão Registrar horário atual destacado. Campo Observação opcional de até 500 caracteres salvo em cada registro, exibido no histórico e CSV, editável ao corrigir o registro de hoje. Não foi incluído rastreamento ou login sem autorização/configuração; dados permanecem locais. Cache v13.
+VALIDAÇÃO: a integridade do ZIP e a sintaxe JavaScript são verificadas na geração. Testes reais de Chrome Android, OCR, Google Agenda, Service Worker e coleta GA4 dependem de homologação. O OCR requer conexão e Tesseract.js remoto.
