@@ -2,3 +2,6 @@
 #adjust{background:#385a7e;border:1px solid #6b93bf;font-weight:700}
 
 #googleCalendar{background:#385f82;border:1px solid #6994bc;font-weight:700}
+
+/* V13: primary action and notes */
+#register{background:#a1e5ff;color:#071a35;border:2px solid #e4f9ff;box-shadow:0 0 0 2px #3974ad,0 6px 18px #0004;font-size:14px;padding:13px 10px;letter-spacing:.1px}#register:not(:disabled):active{transform:scale(.99)}.noteBox{background:#273e5d;border-radius:11px;padding:9px;margin:8px 0}.noteBox label{display:block;font-size:10px;color:#dce9fb;margin-bottom:5px}.noteBox label span{color:#b6c9e0}.noteBox textarea,dialog textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;border:1px solid #6887a9;border-radius:7px;background:#1b304d;color:#fff;font:12px Arial,sans-serif;padding:8px;min-height:42px}.noteBox small{display:block;margin-top:4px}.noteBox textarea:disabled{opacity:.7}dialog textarea{margin:8px 0 12px}.record .note{white-space:pre-wrap;overflow-wrap:anywhere;max-width:300px;color:#e2eaf5}.record strong{overflow-wrap:anywhere}@media(max-height:700px){.noteBox{padding:6px}.noteBox textarea{min-height:35px}}

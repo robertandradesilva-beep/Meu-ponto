@@ -13,3 +13,5 @@ GOOGLE AGENDA - V11
 Novo botão Adicionar ao Google Agenda: abre a criação de evento com início na hora do lembrete e duração de 1 minuto. O usuário deve conferir o horário, configurar a notificação para o início do evento e clicar em Salvar. O aplicativo NÃO tem acesso à conta Google, NÃO salva eventos automaticamente e NÃO sincroniza alterações/exclusões posteriores. O botão ICS permanece disponível. A integração requer conexão e conta Google. Cache v11.
 
 NOME: Meu Ponto Flexível. URL do GitHub Pages permanece inalterada. Cache v12.
+
+V13: botão Registrar horário atual destacado. Campo Observação opcional de até 500 caracteres salvo em cada registro, exibido no histórico e CSV, editável ao corrigir o registro de hoje. Não foi incluído rastreamento ou login sem autorização/configuração; dados permanecem locais. Cache v13.
