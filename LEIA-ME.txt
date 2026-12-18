@@ -7,3 +7,5 @@ PUBLICAÇÃO: Faça backup do repositório e exporte seu histórico em CSV. No G
 PRIVACIDADE: os registros continuam locais. Consentimento salvo em meuPontoAnalyticsConsentV1. Para revogar consentimento já dado, esta versão ainda requer uma interface de preferências futura.
 
 VALIDAÇÃO: a integridade do ZIP e a sintaxe JavaScript são verificadas na geração. Testes reais de Chrome Android, OCR, Google Agenda, Service Worker e coleta GA4 dependem de homologação. O OCR requer conexão e Tesseract.js remoto.
+
+V15: botão Registrar por foto movido para baixo do registro principal, em formato horizontal e compacto. Usa label nativo vinculado ao input capture=environment para solicitar câmera; Escolher imagem permite galeria como alternativa. Se o Chrome/Android não oferecer câmera, verificar permissões do site e do navegador. Restauração de rolagem desativada; ao abrir/reabrir o app volta ao topo. Histórico com rolagem interna limitada. Cache v15.
