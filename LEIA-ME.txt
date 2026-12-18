@@ -1,19 +1,10 @@
-MEU PONTO 2.1 - INSTALACAO
+Meu Ponto 2.1 - correções
 
-1. Descompacte este ZIP. Os arquivos de publicacao estao na pasta meu-ponto.
-2. Acesse https://github.com/robertandradesilva-beep/Meu-ponto e entre na branch main.
-3. Antes de substituir arquivos, baixe uma copia de seguranca do repositorio.
-4. Use Add file > Upload files, envie o CONTEUDO da pasta meu-ponto para a RAIZ (nao a pasta inteira). Confirme em Commit changes.
-5. Em Settings > Pages, confirme Deploy from a branch, main, /(root). Aguarde a publicacao.
-6. Abra https://robertandradesilva-beep.github.io/Meu-ponto/ no Chrome Android, com internet; atualize a pagina. Se instalado, feche e reabra o app apos a atualizacao. Nao limpe dados do site. No Chrome, menu de tres pontos > Adicionar a tela inicial ou Instalar app.
-7. Permita acesso a camera quando solicitado. O OCR carrega Tesseract.js e o modelo portugues sob demanda via CDN, requer conexao na primeira utilizacao e pode nao funcionar offline. Revise o horario antes de salvar.
-8. Para lembrete, clique Adicionar ao calendario e abra o arquivo ICS no aplicativo de calendario. O disparo do alerta depende do calendario e permissoes.
-9. CSV: clique Exportar CSV. O historico e individual por navegador/dispositivo.
+Correção 1: exclusões persistem em meuPontoRecordsV2 e em meuPontoDeletedV2, evitando que a migração de meuPontoRecordsV1 restaure registros apagados. A chave antiga é preservada.
+Correção 2: Ajustar horário permite informar entrada antes do registro ou corrigir o registro do dia, substituindo-o sem duplicação.
 
-IDENTIDADE: o logotipo foi removido do cabecalho a pedido do usuario. O icone PWA permanece generico.
+PUBLICAÇÃO: faça backup do repositório e do histórico CSV; extraia o ZIP e envie os arquivos da pasta meu-ponto para a raiz da branch main em GitHub > Add file > Upload files. Confirme Settings > Pages > main / (root). Abra o endereço existente no Chrome Android, atualize e reabra o PWA instalado. Não limpe dados do navegador.
 
-COMPATIBILIDADE: a chave meuPontoRecordsV1 permanece intacta; migracao conservadora para meuPontoRecordsV2 apenas para registros legados com data ISO e entrada reconheciveis. Registros legados em outros formatos nao sao descartados, mas podem nao aparecer. Backup antes da atualizacao recomendado.
+TESTES: sintaxe JS, consistência dos arquivos e ZIP verificados automaticamente. Testes reais de navegador, instalação, OCR com fotos e persistência em Android precisam de homologação. OCR usa Tesseract.js por CDN e requer rede na primeira utilização. Lembretes ICS dependem do calendário. Sem logo no cabeçalho, conforme solicitado.
 
-LIMITES: nenhum teste em Chrome Android real foi realizado; a instalacao, OCR fotografico e atualizacao real de Service Worker exigem validacao no dispositivo. Sem notificacao nativa garantida.
-
-REVISAO FINAL DO LAYOUT: saida em maior destaque, botao de registro manual explicitamente identificado, fotografia como acao secundaria, sem logotipo no cabecalho. Cache meu-ponto-v8.
+ATUALIZACAO: o botao Inserir entrada manualmente permite digitar HH:MM antes de salvar; o horario de saida e exibido para conferencia e Confirmar entrada manual grava o registro. Corrigir registro de hoje continua disponivel depois de salvar. Cache v10.
