@@ -1,13 +1,17 @@
-MEU PONTO 2.0.1 - PUBLICAÇÃO NO REPOSITÓRIO EXISTENTE
+MEU PONTO 2.1 - INSTALACAO
 
-1. Faça backup dos arquivos atuais do repositório Meu-ponto e exporte o CSV do aplicativo antes da atualização.
-2. No GitHub, abra o repositório Meu-ponto e a branch principal (a branch efetivamente usada no GitHub Pages).
-3. Na raiz (/), envie os arquivos deste ZIP, substituindo os arquivos de mesmo nome. NÃO envie a pasta que contém os arquivos: envie seu conteúdo. Faça commit.
-4. Mantenha GitHub Pages apontado para a mesma branch e / (root). O endereço permanece https://robertandradesilva-beep.github.io/Meu-ponto/
-5. No Android, abra o endereço no Chrome com internet, recarregue a página, feche e reabra o PWA instalado. Confirme o título Meu Ponto 2.0.1 e teste uma entrada. Pode ser necessário aguardar o Pages publicar e recarregar novamente. NÃO desinstale nem limpe dados do site.
-6. O OCR usa Tesseract.js via CDN com idiomas português e inglês, exigindo internet ao menos para baixar scripts e modelos. Fotos são processadas no navegador e não são salvas pelo aplicativo. A leitura diferencia horários identificados como Entrada e Saída; quando houver ambiguidade, não salva automaticamente e pede nova foto ou correção manual.
-7. ATENÇÃO: recebemos o index.html e sw.js antigos, além do logotipo original. O histórico antigo usa id, date, entry, exit, alarm e source. Esses campos são mantidos nos novos registros, inclusive exclusão individual e ICS por registro. Faça backup antes de usar.
-8. O lembrete ICS depende do aplicativo de calendário e das permissões. Não existe alarme em segundo plano implementado.
-9. O reconhecimento automático só ocorre com data única, horário de entrada não ambíguo e confiança OCR >=70. Caso contrário, permite correção manual. Horários fora de 07:00–09:00 exigem confirmação.
-10. Correção 2.0.1: interpretação OCR aprimorada para português/inglês, horários com separador “:” ou “.” e distinção entre Entrada e Saída. O botão duplicado sem ação foi removido e o texto da antecedência do lembrete acompanha a seleção.
-11. Testes automatizados de cálculo e interpretação OCR estão incluídos em tests.js para execução opcional no console do navegador; testes de câmera/OCR real e migração com dados antigos precisam ser feitos no aparelho.
+1. Descompacte este ZIP. Os arquivos de publicacao estao na pasta meu-ponto.
+2. Acesse https://github.com/robertandradesilva-beep/Meu-ponto e entre na branch main.
+3. Antes de substituir arquivos, baixe uma copia de seguranca do repositorio.
+4. Use Add file > Upload files, envie o CONTEUDO da pasta meu-ponto para a RAIZ (nao a pasta inteira). Confirme em Commit changes.
+5. Em Settings > Pages, confirme Deploy from a branch, main, /(root). Aguarde a publicacao.
+6. Abra https://robertandradesilva-beep.github.io/Meu-ponto/ no Chrome Android, com internet; atualize a pagina. Se instalado, feche e reabra o app apos a atualizacao. Nao limpe dados do site. No Chrome, menu de tres pontos > Adicionar a tela inicial ou Instalar app.
+7. Permita acesso a camera quando solicitado. O OCR carrega Tesseract.js e o modelo portugues sob demanda via CDN, requer conexao na primeira utilizacao e pode nao funcionar offline. Revise o horario antes de salvar.
+8. Para lembrete, clique Adicionar ao calendario e abra o arquivo ICS no aplicativo de calendario. O disparo do alerta depende do calendario e permissoes.
+9. CSV: clique Exportar CSV. O historico e individual por navegador/dispositivo.
+
+ATENCAO: o logotipo R2 LDA original nao foi disponibilizado. O cabecalho tem apenas texto provisório, nao uma recriacao da marca. Substituir pelo arquivo original antes da entrega visual definitiva. O icone PWA e generico, nao representa a marca R2 LDA.
+
+COMPATIBILIDADE: a chave meuPontoRecordsV1 permanece intacta; migracao conservadora para meuPontoRecordsV2 apenas para registros legados com data ISO e entrada reconheciveis. Registros legados em outros formatos nao sao descartados, mas podem nao aparecer. Backup antes da atualizacao recomendado.
+
+LIMITES: nenhum teste em Chrome Android real foi realizado; a instalacao, OCR fotografico e atualizacao real de Service Worker exigem validacao no dispositivo. Sem notificacao nativa garantida.
